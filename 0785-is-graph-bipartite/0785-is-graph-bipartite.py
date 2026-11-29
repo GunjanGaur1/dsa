@@ -1,23 +1,28 @@
 class Solution:
-    def isBipartite(self, graph: List[List[int]]) -> bool:
+    def isBipartite(self, graph: list[list[int]]) -> bool:
         n = len(graph)
         visited = [False]*n
         color = [-1]*n
 
-        def dfs(node,col):
+        def dfs(node,current_color):
             visited[node]=True
-            color[node]=col
+            color[node] = current_color
+
+            change = 1-current_color
 
             for neighbor in graph[node]:
                 if not visited[neighbor]:
-                    if not dfs(neighbor,1-col):
+                    if dfs(neighbor,change) == False:
                         return False
-                elif color[neighbor]==col:
-                    return False
-            return True
-
+                else:
+                    if color[neighbor]==color[node]:
+                        return False
+                                        
         for i in range(n):
             if not visited[i]:
-                if not(dfs(i,0)):
+                if dfs(i,0)==False:
                     return False
+
         return True
+
+                
