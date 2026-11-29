@@ -1,7 +1,9 @@
 class Solution:
     def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
-        indegree=[0]*numCourses
-
+        n = numCourses
+        queue = deque()
+        topo=[]
+        indegree = [0]*n
         adj = []
         for i in range(numCourses):
             adj.append([])
@@ -9,28 +11,24 @@ class Solution:
             adj[j].append(i)
         print(adj)
 
-        indegree = [0] * numCourses
+        for u,v in prerequisites:
+            indegree[u] = indegree[u] + 1
 
-        for i, j in prerequisites:
-            indegree[i]+=1
-        print(indegree)
-
-        queue = deque()
-
-        for i in range(numCourses):
+        for i in range(n):
             if indegree[i]==0:
                 queue.append(i)
-        topo=[]
+        
         while queue:
             node = queue.popleft()
             topo.append(node)
 
             for neighbor in adj[node]:
                 indegree[neighbor]=indegree[neighbor]-1
-                if indegree[neighbor] == 0:
+                if indegree[neighbor]==0:
                     queue.append(neighbor)
-
-        if len(topo)==numCourses:
-            return topo
-
-        return []
+        if len(topo) != n:
+            return []
+        
+        return topo
+        
+        
