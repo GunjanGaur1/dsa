@@ -17,7 +17,8 @@ class Solution:
                 else:
                     if color[neighbor]==color[node]:
                         return False
-                                        
+            return True
+
         for i in range(n):
             if not visited[i]:
                 if dfs(i,0)==False:
