@@ -5,9 +5,8 @@ class Solution:
         ans = float('-inf')
         for i in range(n):
             ssum = ssum + nums[i]
-            if ssum<0:
-                ssum = 0
             ans=max(ssum,ans)
-            
+            if ssum<0:
+                ssum = 0            
 
         return ans
