@@ -1,36 +1,28 @@
-
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
-        graph = []
-        visited = [0] * numCourses
-        pathv = [0] * numCourses
+        adj = [[] for _ in range(numCourses)]
 
-        for i in range(numCourses):
-            graph.append([])
+        for course, pre in prerequisites:
+            adj[pre].append(course)
+        visited = [False]*numCourses
+        pathv = [False]*numCourses
 
-        for u, v in prerequisites:
-            graph[v].append(u)
-
-        def isCycle(node):
+        def dfs(node):
             visited[node]=True
-            pathv[node]=True
+            pathv[node]=1
 
-            for neighbor in graph[node]:
+            for neighbor in adj[node]:
                 if not visited[neighbor]:
-                    if isCycle(neighbor):
+                    if dfs(neighbor):
                         return True
-                    
-                elif pathv[neighbor]==1:
-                    return True
-
-            pathv[node] = 0
+                else:
+                    if pathv[neighbor]!=False:
+                        return True
+            pathv[node]=False
             return False
-            
-
-        
+             
         for i in range(numCourses):
             if not visited[i]:
-                if isCycle(i):
+                if(dfs(i)):
                     return False
-
         return True
