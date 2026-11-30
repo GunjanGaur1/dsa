@@ -1,39 +1,35 @@
 class Solution:
     def eventualSafeNodes(self, graph: list[list[int]]) -> list[int]:
-        n = len(graph)
-        rev = []
-        from collections import deque
-        queue = deque()
-        for i in range(n):
-            rev.append([])
-        
+        n=len(graph)
+        reverse = [[] for i in range(n)]
+        queue=deque()
+        outdegree=[0]*n
+        topo=[]
 
         for i in range(n):
             for neighbor in graph[i]:
-                rev[neighbor].append(i)
-
-        outdegree=[0]*n
+                reverse[neighbor].append(i)
+        print(graph)
 
         for i in range(n):
             outdegree[i] = len(graph[i])
+        print(outdegree)
 
         for i in range(n):
             if outdegree[i]==0:
                 queue.append(i)
-        
-        topo = []
-        
+
         while queue:
-            node = queue.popleft()
+            node=queue.popleft()
             topo.append(node)
 
-            for neighbor in rev[node]:
+            for neighbor in reverse[node]:
                 outdegree[neighbor]-=1
                 if outdegree[neighbor]==0:
                     queue.append(neighbor)
+        
         return sorted(topo)
 
-        
 
         
-        
+
