@@ -253,6 +253,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0001-two-sum](https://github.com/GunjanGaur1/dsa/tree/master/0001-two-sum) |
 | [0003-longest-substring-without-repeating-characters](https://github.com/GunjanGaur1/dsa/tree/master/0003-longest-substring-without-repeating-characters) |
 | [0049-group-anagrams](https://github.com/GunjanGaur1/dsa/tree/master/0049-group-anagrams) |
+| [0127-word-ladder](https://github.com/GunjanGaur1/dsa/tree/master/0127-word-ladder) |
 | [0128-longest-consecutive-sequence](https://github.com/GunjanGaur1/dsa/tree/master/0128-longest-consecutive-sequence) |
 | [0159-longest-substring-with-at-most-two-distinct-characters](https://github.com/GunjanGaur1/dsa/tree/master/0159-longest-substring-with-at-most-two-distinct-characters) |
 | [0169-majority-element](https://github.com/GunjanGaur1/dsa/tree/master/0169-majority-element) |
@@ -285,6 +286,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0014-longest-common-prefix](https://github.com/GunjanGaur1/dsa/tree/master/0014-longest-common-prefix) |
 | [0049-group-anagrams](https://github.com/GunjanGaur1/dsa/tree/master/0049-group-anagrams) |
 | [0058-length-of-last-word](https://github.com/GunjanGaur1/dsa/tree/master/0058-length-of-last-word) |
+| [0127-word-ladder](https://github.com/GunjanGaur1/dsa/tree/master/0127-word-ladder) |
 | [0159-longest-substring-with-at-most-two-distinct-characters](https://github.com/GunjanGaur1/dsa/tree/master/0159-longest-substring-with-at-most-two-distinct-characters) |
 | [0242-valid-anagram](https://github.com/GunjanGaur1/dsa/tree/master/0242-valid-anagram) |
 | [0269-alien-dictionary](https://github.com/GunjanGaur1/dsa/tree/master/0269-alien-dictionary) |
@@ -399,6 +401,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0104-maximum-depth-of-binary-tree](https://github.com/GunjanGaur1/dsa/tree/master/0104-maximum-depth-of-binary-tree) |
 | [0107-binary-tree-level-order-traversal-ii](https://github.com/GunjanGaur1/dsa/tree/master/0107-binary-tree-level-order-traversal-ii) |
 | [0111-minimum-depth-of-binary-tree](https://github.com/GunjanGaur1/dsa/tree/master/0111-minimum-depth-of-binary-tree) |
+| [0127-word-ladder](https://github.com/GunjanGaur1/dsa/tree/master/0127-word-ladder) |
 | [0130-surrounded-regions](https://github.com/GunjanGaur1/dsa/tree/master/0130-surrounded-regions) |
 | [0199-binary-tree-right-side-view](https://github.com/GunjanGaur1/dsa/tree/master/0199-binary-tree-right-side-view) |
 | [0200-number-of-islands](https://github.com/GunjanGaur1/dsa/tree/master/0200-number-of-islands) |
@@ -464,6 +467,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Bidirectional Search
 |  |
 | ------- |
+| [0127-word-ladder](https://github.com/GunjanGaur1/dsa/tree/master/0127-word-ladder) |
 | [0752-open-the-lock](https://github.com/GunjanGaur1/dsa/tree/master/0752-open-the-lock) |
 ## Math
 |  |
