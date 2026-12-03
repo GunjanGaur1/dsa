@@ -6,7 +6,6 @@ class Solution(object):
         for i in range(n):
             if target-nums[i] in hash:
                 return hash[target-nums[i]],i
-            
             hash[nums[i]]=i
 
         
