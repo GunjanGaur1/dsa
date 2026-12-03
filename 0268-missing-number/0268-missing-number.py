@@ -1,21 +1,6 @@
 class Solution:
     def missingNumber(self, nums: list[int]) -> int:
-        seen = set(nums)
-        n = len(nums)
-
-        for i in range(n+1):
-            if i not in seen:
+        n=len(nums)+1
+        for i in range(0,n):
+            if i not in nums:
                 return i
-
-
-
-
-
-
-
-
-
-
-
-
-
