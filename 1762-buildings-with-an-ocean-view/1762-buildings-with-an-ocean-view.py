@@ -1,12 +1,15 @@
 class Solution:
     def findBuildings(self, heights: list[int]) -> list[int]:
-        n=len(heights)
-        maxi = float('-inf')
+        n = len(heights)
         ans = []
-        for i in range(n-1, -1, -1):
-            if heights[i]>maxi:
+
+        ans.append(n-1)
+        max=heights[n-1]
+        for i in range(n-1,-1,-1):
+            if heights[i]>max:
                 ans.append(i)
-                maxi=heights[i]
-        return ans[::-1]
-
-
+                
+                max=heights[i]
+        
+        return sorted(ans)
+            
