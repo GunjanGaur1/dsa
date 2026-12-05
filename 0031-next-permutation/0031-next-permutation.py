@@ -1,29 +1,26 @@
 class Solution:
     def nextPermutation(self, nums: list[int]) -> None:
         n = len(nums)
-        #n=2, loops 0,1,2
-
-        index = -1
-
+        index=-1
+        maxi = float('inf')
+        indexi=-1
         for i in range(n-2,-1,-1):
             if nums[i]<nums[i+1]:
-                index=i
+                index = i 
                 break
-        
+        print(index)
+
         if index==-1:
-            nums.reverse()
-            return ##stop executing we did what was needed
+            return nums.reverse()
+        else:
+            for i in range(index+1,n):
+                if nums[i]>nums[index]:
+                    maxi=nums[i]
+                    indexi=i
+        print(indexi)
+        nums[index],nums[indexi]=nums[indexi],nums[index]
+        nums[index+1:] = nums[index+1:][::-1]
         
-        for i in range(n-1,index,-1):
-            if nums[i]>nums[index]:
-                nums[i],nums[index]=nums[index],nums[i]
-                break
+        return nums
 
-        left = index+1
-        right= n-1
-
-        while left<right:
-            nums[left],nums[right]=nums[right],nums[left]
-            left=left+1
-            right=right-1
-
+        
