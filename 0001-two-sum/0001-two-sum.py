@@ -1,11 +1,8 @@
 class Solution(object):
     def twoSum(self, nums, target):
-        hash = {}
-        n = len(nums)
-        hash = {}
-        for i in range(n):
+        hash={}
+        for i in range(len(nums)):
             if target-nums[i] in hash:
-                return hash[target-nums[i]],i
-            hash[nums[i]]=i
-
-        
+                return [hash[target-nums[i]],i]
+            
+            hash[nums[i]] = i
