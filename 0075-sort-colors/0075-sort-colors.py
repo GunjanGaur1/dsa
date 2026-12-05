@@ -1,17 +1,25 @@
 class Solution:
     def sortColors(self, nums: list[int]) -> None:
-        n=len(nums)
-        low=0
-        mid = 0
-        high = n-1
+        n = len(nums)
+        count=0
+        count1=0
+        count2=0
 
-        while mid<=high:
-            if nums[mid]==1:
-                mid=mid+1
-            elif nums[mid]==0:
-                nums[mid],nums[low]=nums[low],nums[mid]
-                mid=mid+1
-                low=low+1
-            else:
-                nums[mid],nums[high]=nums[high],nums[mid]
-                high=high-1
+        for i in range(n):
+            if nums[i]==0:
+                count=count+1
+            elif nums[i]==1:
+                count1=count1+1
+            elif nums[i]==2:
+                count2=count2+1
+        print(count)
+        print(count1)
+        print(count2)
+
+        for i in range(0,count):
+            nums[i]=0
+        for i in range(count,count+count1):
+            nums[i]=1
+        for i in range(count+count1,len(nums)):
+            nums[i]=2
+        
