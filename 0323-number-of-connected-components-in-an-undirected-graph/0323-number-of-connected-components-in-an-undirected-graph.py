@@ -1,32 +1,26 @@
 class Solution:
     def countComponents(self, n: int, edges: list[list[int]]) -> int:
-        graph = []
-        visited = [False]*n
+        count=0
+        graph=[]
+        visited=[False]*n
         for i in range(n):
             graph.append([])
-        
+        print(graph)
+
         for u,v in edges:
             graph[u].append(v)
             graph[v].append(u)
-
         print(graph)
-
-        def dfs(node):
-            visited[node]=True
-            for neighbor in graph[node]:
+        
+        def dfs(i):
+            visited[i]=True
+            for neighbor in graph[i]:
                 if not visited[neighbor]:
                     dfs(neighbor)
 
 
-        count = 0
         for i in range(n):
-            if visited[i]==False:
-                count = count + 1 
+            if not visited[i]:
+                count=count+1
                 dfs(i)
-
         return count
-
-
-
-
-
