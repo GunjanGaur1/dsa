@@ -1,16 +1,18 @@
 class Solution:
     def generate(self, numRows: int) -> list[list[int]]:
-        ans = [[1]]
-        prev = [1]
+        if numRows == 1:
+            return [[1]]
+        if numRows == 2:
+            return [[1], [1, 1]]
+        res = [[1], [1, 1]]
+        for i in range(numRows-2):
+            prev=res[-1]
+            curr=[1]
 
-        for i in range(numRows-1):
-            row=[1]
-            for j in range(len(prev)-1):
-                value = prev[j]+prev[j+1]
-                row.append(value)
-            row.append(1)
-            print("row",row)
-            ans.append(row)
-            print("ans",ans)
-            prev=row
-        return ans
+            for i in range(len(prev)-1):
+                curr.append(prev[i]+prev[i+1])
+            
+            curr.append(1)
+            res.append(curr)
+
+        return res
