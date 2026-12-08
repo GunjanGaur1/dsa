@@ -1,14 +1,12 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-        hash = {}
+        seen = set()
         n = len(nums)
         for i in range(n):
-            if nums[i] in hash:
-                hash[nums[i]] = hash[nums[i]] + 1
-                if hash[nums[i]] > 1:
-                    return True
+            if nums[i] not in seen:
+                seen.add(nums[i])
             else:
-                hash[nums[i]] = 1
+                return True
         
         return False
-        
+            
