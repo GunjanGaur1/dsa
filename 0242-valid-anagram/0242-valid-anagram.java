@@ -2,6 +2,7 @@ class Solution {
     public boolean isAnagram(String s, String t) {
         int n=s.length();
         int m=t.length();
+        if (n != m) return false;
         HashMap<Character, Integer> map = new HashMap<>();
 
         for(int i=0;i<n;i++){
