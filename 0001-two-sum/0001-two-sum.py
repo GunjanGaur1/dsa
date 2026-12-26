@@ -1,9 +1,8 @@
-class Solution(object):
-    def twoSum(self, nums, target):
-        hashmap = {}
-        n=len(nums)
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        n = len(nums)
         for i in range(n):
-            if target-nums[i] in hashmap:
-                return [hashmap[target-nums[i]],i]
-            hashmap[nums[i]]=i
-
+            for j in range(i+1,n):
+                if nums[i]+nums[j]==target:
+                    return i,j
+        
